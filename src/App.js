@@ -2,24 +2,17 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 
 function App() {
-  // ▼▼▼【修正点1】useStateの初期化方法を変更 ▼▼▼
-  // コンポーネントの初回レンダリング時に一度だけlocalStorageからデータを読み込む
   const [todos, setTodos] = useState(() => {
     const savedTodos = localStorage.getItem('todos');
-    // 保存されたデータがあればそれをパースして初期値とし、なければ空配列を初期値とする
     return savedTodos ? JSON.parse(savedTodos) : [];
   });
-
-  // 入力フィールドの状態を管理
   const [inputValue, setInputValue] = useState('');
+  // 並べ替え機能の状態を管理するステート
+  const [isSortingActive, setIsSortingActive] = useState(false);
 
-  // ▼▼▼【修正点2】todosの状態が変更されたらlocalStorageに保存するuseEffectのみ残す ▼▼▼
-  // このuseEffectは、todos配列に変化があった時（追加、更新、削除）に必ず実行される
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
-  }, [todos]); // 依存配列にtodosを指定
-
-  // (以前の初回読み込み用useEffectは不要になったため削除)
+  }, [todos]);
 
   // 入力フィールドの変更をハンドルする関数
   const handleInputChange = (e) => {
@@ -52,13 +45,23 @@ function App() {
     );
     setTodos(updatedTodos);
   };
-  
+
   // タスクを削除する関数
   const handleDeleteTodo = (id) => {
     const filteredTodos = todos.filter((todo) => todo.id !== id);
     setTodos(filteredTodos);
   };
 
+  // 並べ替えボタンの状態を切り替える関数
+  const handleToggleSort = () => {
+    setIsSortingActive(!isSortingActive);
+  };
+
+  // 表示用のタスクリストを準備
+  // isSortingActiveがtrueならソートし、falseなら元の順番のまま
+  const displayedTodos = isSortingActive
+    ? [...todos].sort((a, b) => a.completed - b.completed)
+    : todos;
 
   return (
     <div className="todo-container">
@@ -77,8 +80,16 @@ function App() {
         </button>
       </div>
 
+      {/* 並べ替えボタンとリストのヘッダー */}
+      <div className="list-header">
+        <button className="sort-button" onClick={handleToggleSort}>
+          {isSortingActive ? '標準の並び順にする' : 'チェックありを後ろにする'}
+        </button>
+      </div>
+
       <ul className="todo-list">
-        {todos.map((todo) => (
+        {/* 表示用のリスト(displayedTodos)をmapで展開 */}
+        {displayedTodos.map((todo) => (
           <li key={todo.id} className={todo.completed ? 'completed' : ''}>
             <input
               type="checkbox"

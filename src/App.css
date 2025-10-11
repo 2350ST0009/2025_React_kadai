@@ -120,3 +120,32 @@ h1 {
   height: 20px;
   flex-shrink: 0;
 }
+
+/* ======== 追加要件2 ======== */
+
+/* リストのヘッダーエリア */
+.list-header {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  justify-content: flex-end; /* ボタンを右寄せにする */
+  margin-bottom: 10px;
+}
+
+/* 並べ替えボタンのスタイル */
+.sort-button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #6c757d; /* 落ち着いたグレー */
+  color: white;
+}
+
+.sort-button:hover {
+  background-color: #5a6268;
+  transform: translateY(-1px);
+}
