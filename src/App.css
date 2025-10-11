@@ -1,74 +1,122 @@
 /* 全体のコンテナスタイル */
-.counter-container {
+.todo-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100vh; /* 画面中央に配置するため */
+  justify-content: flex-start; /* コンテンツを上から配置 */
+  min-height: 100vh;
   font-family: Arial, sans-serif;
   text-align: center;
   background-color: #f0f4f8;
-  padding: 20px;
+  padding: 40px 20px;
 }
 
 /* タイトル */
 h1 {
   color: #333;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
-/* カウント表示エリア */
-.count-display {
-  font-size: 4rem; /* 大きく表示 */
-  font-weight: bold;
-  color: #1a73e8; /* Google Blue */
-  margin: 30px 0;
-  padding: 10px 20px;
-  background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  min-width: 150px; /* 最小幅を確保 */
-}
-
-/* ボタンのグループ化 */
-.button-group {
+/* 入力フォームエリア */
+.input-form {
   display: flex;
-  gap: 20px; /* ボタン間のスペース */
-  margin-top: 20px;
+  gap: 10px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.input-form input {
+  flex-grow: 1; /* 入力欄が幅を最大限に使うように */
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
 }
 
 /* ボタン共通スタイル */
-.counter-button {
+.add-button, .delete-button {
   padding: 12px 25px;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* カウントアップボタンのスタイル */
-.increment-button {
-  background-color: #4CAF50; /* Green */
   color: white;
+  flex-shrink: 0; /* ボタンが縮まないように */
 }
 
-/* カウントダウンボタンのスタイル */
-.decrement-button {
+/* 追加ボタンのスタイル */
+.add-button {
+  background-color: #1a73e8; /* Google Blue */
+}
+
+/* 削除ボタンのスタイル */
+.delete-button {
   background-color: #f44336; /* Red */
-  color: white;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  margin-left: auto; /* 右端に配置 */
 }
 
 /* ホバーエフェクト */
-.counter-button:hover {
+.add-button:hover, .delete-button:hover {
   opacity: 0.9;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.counter-button:active {
+.add-button:active, .delete-button:active {
   transform: translateY(0);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Todoリスト全体 */
+.todo-list {
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Todoリストの各アイテム */
+.todo-list li {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s;
+}
+
+/* 完了済みアイテムのスタイル */
+.todo-list li.completed {
+  background-color: #e8f5e9; /* 薄い緑色 */
+}
+
+.todo-list li span {
+  margin: 0 15px;
+  font-size: 1.1rem;
+  color: #333;
+  text-align: left;
+  flex-grow: 1; /* テキストが残りのスペースを埋める */
+}
+
+/* 完了済みタスクのテキストに打ち消し線 */
+.todo-list li.completed span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* チェックボックスのスタイル */
+.todo-list input[type="checkbox"] {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
