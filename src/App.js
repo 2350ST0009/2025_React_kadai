@@ -86,9 +86,9 @@ function App() {
               onChange={() => handleToggleComplete(todo.id)}
             />
             <span>{todo.text}</span>
-            {/* <button className="delete-button" onClick={() => handleDeleteTodo(todo.id)}>
+            <button className="delete-button" onClick={() => handleDeleteTodo(todo.id)}>
               削除
-            </button> */}
+            </button>
           </li>
         ))}
       </ul>
