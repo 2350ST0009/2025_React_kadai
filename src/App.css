@@ -149,3 +149,99 @@ h1 {
   background-color: #5a6268;
   transform: translateY(-1px);
 }
+
+/* ======== 追加要件3 ======== */
+
+/* 入力フォームエリアの調整 */
+.input-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px; /* 少し狭く調整 */
+  width: 100%;
+  max-width: 600px; /* 日付入力欄のため少し広げる */
+}
+
+/* タスク入力欄 */
+.task-input {
+  flex-grow: 1; /* 幅を最大限に使う */
+}
+
+/* 日付入力欄 */
+.date-input {
+  padding: 10px;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  color: #333;
+  cursor: pointer;
+}
+
+/* リストヘッダーの調整 */
+.list-header {
+  width: 100%;
+  max-width: 600px; /* コンテナ幅と合わせる */
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px; /* ボタン間のスペース */
+  margin-bottom: 10px;
+}
+
+/* 並べ替えボタンのスタイル */
+.sort-button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 2px solid #6c757d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: transparent; /* 背景を透明に */
+  color: #6c757d; /* 文字色 */
+}
+
+/* 並べ替えボタンのホバーエフェクト */
+.sort-button:hover {
+  background-color: #f0f4f8;
+  transform: translateY(-1px);
+}
+
+/* アクティブな並べ替えボタンのスタイル */
+.sort-button.active {
+  background-color: #6c757d; /* 背景色を付ける */
+  color: white; /* 文字色を白に */
+}
+
+/* Todoリスト全体の幅を調整 */
+.todo-list {
+  max-width: 600px;
+}
+
+/* Todoリストの各アイテムの構造を調整 */
+.todo-list li {
+  display: flex;
+  flex-direction: column; /* 縦並びに変更 */
+  align-items: stretch; /* 幅を親要素に合わせる */
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s;
+}
+
+/* アイテムのメイン部分（チェックボックス、テキスト、削除ボタン） */
+.todo-item-main {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* アイテムの日付部分 */
+.todo-item-date {
+  font-size: 0.9rem;
+  color: #888;
+  text-align: left;
+  padding-left: 35px; /* チェックボックスの分インデント */
+  margin-top: 5px;
+}
