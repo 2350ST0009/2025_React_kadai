@@ -245,3 +245,109 @@ h1 {
   padding-left: 35px; /* チェックボックスの分インデント */
   margin-top: 5px;
 }
+
+/* ======== 追加要件4 ======== */
+
+.todo-list li.todo-item { /* 既存のliを.todo-itemクラスに変更 */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s;
+}
+
+.todo-list li.completed {
+  background-color: #f0f4f8; /* 完了時の親タスクの背景色を少し変更 */
+}
+
+.todo-item-main {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.todo-text { /* spanにクラスを追加 */
+  margin: 0 15px;
+  font-size: 1.1rem;
+  color: #333;
+  text-align: left;
+  flex-grow: 1;
+}
+
+.todo-item.completed .todo-text { /* 完了時のテキストスタイル */
+  text-decoration: line-through;
+  color: #888;
+}
+
+.todo-item-date {
+  font-size: 0.9rem;
+  color: #888;
+  text-align: left;
+  padding-left: 35px; /* チェックボックス分インデント */
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+/* --- サブタスク関連のスタイル --- */
+.sub-todo-list {
+  list-style: none;
+  padding-left: 35px; /* 親タスクからインデント */
+  margin: 10px 0 5px;
+}
+
+.sub-todo-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+/* サブタスクの完了時スタイル */
+.sub-todo-item .todo-text {
+  font-size: 1rem;
+}
+
+/* サブタスクの削除ボタン */
+.sub-delete-button {
+  padding: 4px 8px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* サブタスク追加フォーム */
+.add-sub-todo-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 35px;
+  margin-top: 10px;
+}
+
+.add-sub-todo-form input {
+  flex-grow: 1;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.add-sub-todo-form button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #4CAF50; /* Green */
+  color: white;
+  line-height: 1;
+}
+
+.add-sub-todo-form button:hover {
+  opacity: 0.9;
+}
