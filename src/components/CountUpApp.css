@@ -1,0 +1,76 @@
+/* 提供されたカウントアップアプリのapp.cssの内容をそのままここに貼り付けます */
+
+/* 全体のコンテナスタイル */
+.counter-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh; /* 画面中央に配置するため */
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #f0f4f8;
+  padding: 20px;
+}
+
+/* タイトル */
+.counter-container h1 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* カウント表示エリア */
+.count-display {
+  font-size: 4rem; /* 大きく表示 */
+  font-weight: bold;
+  color: #1a73e8; /* Google Blue */
+  margin: 30px 0;
+  padding: 10px 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  min-width: 150px; /* 最小幅を確保 */
+}
+
+/* ボタンのグループ化 */
+.button-group {
+  display: flex;
+  gap: 20px; /* ボタン間のスペース */
+  margin-top: 20px;
+}
+
+/* ボタン共通スタイル */
+.counter-button {
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* カウントアップボタンのスタイル */
+.increment-button {
+  background-color: #4CAF50; /* Green */
+  color: white;
+}
+
+/* カウントダウンボタンのスタイル */
+.decrement-button {
+  background-color: #f44336; /* Red */
+  color: white;
+}
+
+/* ホバーエフェクト */
+.counter-button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.counter-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
