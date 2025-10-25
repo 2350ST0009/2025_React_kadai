@@ -1,7 +1,33 @@
-import React, { useState } from 'react';
-import './CountUpApp.css'; // CSSのインポートパスを修正
+// src/components/CountUpApp.js
 
-// 関数名を App から CountUpApp に変更
+import React, { useState } from 'react';
+// import './CountUpApp.css'; // ← この行を削除
+
+// MUIのインポート
+import {
+  Typography,
+  Button,
+  ButtonGroup,
+  ThemeProvider,
+  createTheme,
+  Paper
+} from '@mui/material';
+
+// カウンターページ用のローカルテーマ（元のCSSの色を再現）
+const counterTheme = createTheme({
+  palette: {
+    primary: {
+      main: '#1a73e8', // Google Blue (カウント表示)
+    },
+    success: {
+      main: '#4CAF50', // Green (カウントアップ)
+    },
+    error: {
+      main: '#f44336', // Red (カウントダウン)
+    },
+  },
+});
+
 function CountUpApp() {
   const [count, setCount] = useState(0);
 
@@ -14,22 +40,63 @@ function CountUpApp() {
   };
 
   return (
-    <div className="counter-container">
-      <h1>カウントアップアプリ</h1>
-      <p className="count-display">{count}</p>
-      
-      <div className="button-group">
-        <button onClick={decrement} className="counter-button decrement-button">
-          カウントダウン
-        </button>
+    <ThemeProvider theme={counterTheme}>
+      {/* Paperコンポーネントでカード風のデザインに */}
+      <Paper 
+        elevation={3} 
+        sx={{
+          // .counter-container のスタイル
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          padding: 4, // 内部の余白
+          borderRadius: 2, // 角丸
+        }}
+      >
+        <Typography variant="h4" component="h1" gutterBottom>
+          カウントアップアプリ
+        </Typography>
         
-        <button onClick={increment} className="counter-button increment-button">
-          カウントアップ
-        </button>
-      </div>
-    </div>
+        {/* .count-display のスタイル */}
+        <Typography
+          variant="h1"
+          sx={{
+            fontWeight: 'bold',
+            color: 'primary.main', // テーマの 'primary.main' を使用
+            my: 3,
+            padding: '10px 20px',
+            bgcolor: 'white',
+            borderRadius: '10px',
+            boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+            minWidth: 150,
+          }}
+        >
+          {count}
+        </Typography>
+        
+        {/* .button-group の代わり */}
+        <ButtonGroup variant="contained" size="large">
+          <Button 
+            color="error" // テーマの 'error.main' を使用
+            onClick={decrement} 
+            sx={{ padding: '12px 25px', fontSize: '1.1rem' }}
+          >
+            カウントダウン
+          </Button>
+          
+          <Button 
+            color="success" // テーマの 'success.main' を使用
+            onClick={increment} 
+            sx={{ padding: '12px 25px', fontSize: '1.1rem' }}
+          >
+            カウントアップ
+          </Button>
+        </ButtonGroup>
+      </Paper>
+    </ThemeProvider>
   );
 }
 
-// export default の名前も変更
 export default CountUpApp;
